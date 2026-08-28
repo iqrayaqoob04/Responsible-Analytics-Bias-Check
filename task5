@@ -5,13 +5,15 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 from scipy.stats import chi2_contingency
+from pathlib import Path
 import warnings
 warnings.filterwarnings("ignore")
 
 # ==============================================
 # 1. Load Anonymized Data
 # ==============================================
-df = pd.read_csv("superstore_anonymized.csv")
+DATA_PATH = Path(__file__).resolve().parent / "superstore_anonymized.csv"
+df = pd.read_csv(DATA_PATH)
 if "Order Date" in df.columns:
     df["Order Date"] = pd.to_datetime(df["Order Date"])
 
